@@ -37,7 +37,7 @@ add_subdirectory(lib/sdl)
 add_subdirectory(lib/sdl_image)
 add_subdirectory(lib/sdl_mixer)
 
-add_executable(${PROJECT_NAME}
+set(PROJECT_SOURCE
 	src/game.c
 	src/graphics.c
 	src/input.c
@@ -49,6 +49,14 @@ add_executable(${PROJECT_NAME}
 	src/transition.c
 	src/world.c
 )
+
+set(EXECUTABLE_TYPE)
+
+if(WIN32)
+	set(EXECUTABLE_TYPE WIN32)
+endif()
+
+add_executable(${PROJECT_NAME} ${EXECUTABLE_TYPE} ${PROJECT_SOURCE})
 
 add_custom_target(copy_resources ALL
 	COMMAND ${CMAKE_COMMAND} -E copy_directory
