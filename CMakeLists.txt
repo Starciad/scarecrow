@@ -38,6 +38,7 @@ add_subdirectory(lib/sdl_image)
 add_subdirectory(lib/sdl_mixer)
 
 set(PROJECT_SOURCE
+	src/crystal.c
 	src/game.c
 	src/graphics.c
 	src/input.c
