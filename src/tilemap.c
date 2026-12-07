@@ -34,10 +34,6 @@ bool scarecrow_tilemap_is_tile_solid(scarecrow_tilemap_tile_type value)
         case SCARECROW_TILEMAP_TILE_TYPE_STONE_VERTICAL_SOUTH:
         case SCARECROW_TILEMAP_TILE_TYPE_STONE_SINGLE:
         case SCARECROW_TILEMAP_TILE_TYPE_BOX_SINGLE:
-        // case SCARECROW_TILEMAP_TILE_TYPE_DOOR_NORTHWEST:
-        // case SCARECROW_TILEMAP_TILE_TYPE_DOOR_NORTHEAST:
-        // case SCARECROW_TILEMAP_TILE_TYPE_DOOR_SOUTHWEST:
-        // case SCARECROW_TILEMAP_TILE_TYPE_DOOR_SOUTHEAST:
             return true;
 
         default:
@@ -281,26 +277,6 @@ static SDL_FRect scarecrow_tilemap_get_source_rect_for_tile_type(scarecrow_tilem
         case SCARECROW_TILEMAP_TILE_TYPE_BOX_SINGLE:
             source_rect.x = 32.0f;
             source_rect.y = 64.0f;
-            break;
-
-        case SCARECROW_TILEMAP_TILE_TYPE_DOOR_NORTHWEST:
-            source_rect.x = 80.0f;
-            source_rect.y = 0.0f;
-            break;
-
-        case SCARECROW_TILEMAP_TILE_TYPE_DOOR_NORTHEAST:
-            source_rect.x = 96.0f;
-            source_rect.y = 0.0f;
-            break;
-
-        case SCARECROW_TILEMAP_TILE_TYPE_DOOR_SOUTHWEST:
-            source_rect.x = 80.0f;
-            source_rect.y = 16.0f;
-            break;
-
-        case SCARECROW_TILEMAP_TILE_TYPE_DOOR_SOUTHEAST:
-            source_rect.x = 96.0f;
-            source_rect.y = 16.0f;
             break;
 
         case SCARECROW_TILEMAP_TILE_TYPE_PLATFORM_WEST:
