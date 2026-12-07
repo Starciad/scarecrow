@@ -9,7 +9,7 @@
 
 static scarecrow_tilemap_tile_type scarecrow_tilemap[SCARECROW_CONSTANTS_WORLD_CHUNK_SIZE] = {0};
 
-bool scarecrow_tilemap_is_tile_solid(scarecrow_tilemap_tile_type value)
+bool scarecrow_tilemap_is_tile_solid(const scarecrow_tilemap_tile_type value)
 {
     switch (value)
     {
@@ -41,7 +41,7 @@ bool scarecrow_tilemap_is_tile_solid(scarecrow_tilemap_tile_type value)
     }
 }
 
-bool scarecrow_tilemap_is_tile_platform(scarecrow_tilemap_tile_type value)
+bool scarecrow_tilemap_is_tile_platform(const scarecrow_tilemap_tile_type value)
 {
     switch (value)
     {
@@ -60,7 +60,7 @@ bool scarecrow_tilemap_is_tile_platform(scarecrow_tilemap_tile_type value)
     }
 }
 
-bool scarecrow_tilemap_is_tile_climbable(scarecrow_tilemap_tile_type value)
+bool scarecrow_tilemap_is_tile_climbable(const scarecrow_tilemap_tile_type value)
 {
     switch (value)
     {
