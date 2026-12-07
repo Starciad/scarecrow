@@ -18,7 +18,6 @@ static uint8_t scarecrow_player_height = 0;
 static uint8_t scarecrow_player_width = 0;
 
 static bool scarecrow_player_is_climbing = false;
-static bool scarecrow_player_is_dead = false;
 static bool scarecrow_player_is_grounded = false;
 
 float scarecrow_player_get_remainder_x(void)
@@ -64,11 +63,6 @@ uint8_t scarecrow_player_get_height(void)
 bool scarecrow_player_get_is_climbing(void)
 {
     return scarecrow_player_is_climbing;
-}
-
-bool scarecrow_player_get_is_dead(void)
-{
-    return scarecrow_player_is_dead;
 }
 
 bool scarecrow_player_get_is_grounded(void)
@@ -119,11 +113,6 @@ void scarecrow_player_set_height(const uint8_t value)
 void scarecrow_player_set_is_climbing(const bool value)
 {
     scarecrow_player_is_climbing = value;
-}
-
-void scarecrow_player_set_is_dead(const bool value)
-{
-    scarecrow_player_is_dead = value;
 }
 
 void scarecrow_player_set_is_grounded(const bool value)
@@ -378,13 +367,11 @@ void scarecrow_player_update(const float delta_time)
     scarecrow_player_update_grounded();
 
     // INPUT
-    if (!scarecrow_player_is_dead)
-    {
-        scarecrow_player_update_horizontal(delta_time);
-        scarecrow_player_update_vertical();
-        scarecrow_player_update_jump();
-    }
+    scarecrow_player_update_horizontal(delta_time);
+    scarecrow_player_update_vertical();
+    scarecrow_player_update_jump();
 
+    // GRAVITY
     scarecrow_player_update_gravity(delta_time);
 
     // MOVEMENT
