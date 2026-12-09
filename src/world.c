@@ -99,8 +99,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -184,8 +184,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -269,8 +269,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -354,8 +354,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -439,8 +439,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -524,8 +524,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -609,8 +609,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -694,8 +694,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -779,8 +779,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -864,8 +864,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -949,8 +949,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -1034,8 +1034,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 0) + 0,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0) + 0,
             .is_collected = false,
         },
     },
@@ -1119,8 +1119,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 5) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 3) + 8,
             .is_collected = false,
         },
     },
@@ -1204,8 +1204,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 1) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 1) + 8,
             .is_collected = false,
         },
     },
@@ -1289,8 +1289,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 6),
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 5),
             .is_collected = false,
         },
     },
@@ -1374,8 +1374,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3),
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 5),
             .is_collected = false,
         },
     },
@@ -1459,8 +1459,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 5) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 1) + 8,
             .is_collected = false,
         },
     },
@@ -1544,8 +1544,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 1) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 4) + 8,
             .is_collected = false,
         },
     },
@@ -1629,8 +1629,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 1) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 1) + 8,
             .is_collected = false,
         },
     },
@@ -1714,8 +1714,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3,
-            .y = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 2,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 3) - 8,
             .is_collected = false,
         },
     },
@@ -1799,8 +1799,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 1) + 8,
             .is_collected = false,
         },
     },
@@ -1884,8 +1884,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 3) + 8,
             .is_collected = false,
         },
     },
@@ -1969,8 +1969,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 4) + 8,
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 1) + 8,
             .is_collected = false,
         },
     },
@@ -2054,8 +2054,8 @@ static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SI
 
         .collectible =
         {
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
-            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .x = (SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 6),
+            .y = (SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 0),
             .is_collected = false,
         },
     },
