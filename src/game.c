@@ -8,6 +8,7 @@
 #include <SDL3/SDL.h>
 
 #include "scarecrow/constants.h"
+#include "scarecrow/crystal.h"
 #include "scarecrow/graphics.h"
 #include "scarecrow/input.h"
 #include "scarecrow/player.h"
@@ -61,6 +62,10 @@ static bool scarecrow_game_try_load_content(void)
 
 static void scarecrow_game_begin(void)
 {
+    scarecrow_crystal_set_x(0U);
+    scarecrow_crystal_set_y(0U);
+    scarecrow_crystal_set_state(false);
+
     scarecrow_player_set_x(SCARECROW_CONSTANTS_GAME_LOGICAL_WIDTH / 2 - 8);
     scarecrow_player_set_y(SCARECROW_CONSTANTS_GAME_LOGICAL_HEIGHT / 2 - 8);
     scarecrow_player_set_width(SCARECROW_CONSTANTS_PLAYER_WIDTH);
@@ -82,6 +87,7 @@ static void scarecrow_game_update(const float delta_time)
     else
     {
         scarecrow_player_update(delta_time);
+        scarecrow_crystal_update();
         scarecrow_transition_update_chunk();
     }
 }
@@ -93,6 +99,7 @@ static void scarecrow_game_draw(void)
 
     scarecrow_scenario_draw_background(scarecrow_game_renderer);
     scarecrow_tilemap_draw(scarecrow_game_renderer);
+    scarecrow_crystal_draw(scarecrow_game_renderer);
     scarecrow_transition_draw_overlay(scarecrow_game_renderer);
     scarecrow_player_draw(scarecrow_game_renderer);
 

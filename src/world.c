@@ -1,15 +1,24 @@
 #include "scarecrow/world.h"
 
+#include "scarecrow/crystal.h"
 #include "scarecrow/constants.h"
 #include "scarecrow/mathematics.h"
 #include "scarecrow/tilemap.h"
 
+typedef struct scarecrow_world_collectible
+{
+    uint8_t x;
+    uint8_t y;
+    bool is_collected;
+} scarecrow_world_collectible;
+
 typedef struct scarecrow_world_chunk
 {
     scarecrow_tilemap_tile_type tiles[SCARECROW_CONSTANTS_WORLD_CHUNK_SIZE];
+    scarecrow_world_collectible collectible;
 } scarecrow_world_chunk;
 
-const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZE] =
+static scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZE] =
 {
     // (0, 0)
     {
@@ -86,6 +95,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -165,6 +181,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (2, 0)
@@ -242,6 +265,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTHWEST,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -321,6 +351,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (4, 0)
@@ -398,6 +435,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -477,6 +521,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (0, 1)
@@ -554,6 +605,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTHWEST,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -633,6 +691,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (2, 1)
@@ -710,6 +775,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -789,6 +861,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (4, 1)
@@ -866,6 +945,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -945,6 +1031,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_NONE,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_WEST,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (0, 2)
@@ -1022,6 +1115,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1101,6 +1201,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (2, 2)
@@ -1178,6 +1285,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1257,6 +1371,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (4, 2)
@@ -1334,6 +1455,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1413,6 +1541,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_NONE,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_WEST,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (0, 3)
@@ -1490,6 +1625,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1569,6 +1711,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH * 3,
+            .y = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT * 2,
+            .is_collected = false,
+        },
     },
 
     // (2, 3)
@@ -1646,6 +1795,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_GAP_NORTHWEST,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1725,6 +1881,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 
     // (4, 3)
@@ -1802,6 +1965,13 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (5, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_NORTH,
+        },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
         },
     },
 
@@ -1881,11 +2051,20 @@ const scarecrow_world_chunk scarecrow_world_chunks[SCARECROW_CONSTANTS_WORLD_SIZ
             /* (6, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
             /* (7, 7) */ SCARECROW_TILEMAP_TILE_TYPE_GRASS_CENTER,
         },
+
+        .collectible =
+        {
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_WIDTH,
+            .x = SCARECROW_CONSTANTS_TILEMAP_TILE_HEIGHT,
+            .is_collected = false,
+        },
     },
 };
 
 static uint8_t scarecrow_world_current_chunk_x = 0;
 static uint8_t scarecrow_world_current_chunk_y = 0;
+
+// CHUNKS
 
 uint8_t scarecrow_world_get_current_chunk_x(void)
 {
@@ -1907,15 +2086,63 @@ void scarecrow_world_set_current_chunk_y(const uint8_t value)
     scarecrow_world_current_chunk_y = value;
 }
 
-void scarecrow_world_load_chunk(void)
+static const scarecrow_world_chunk* scarecrow_world_get_current_chunk()
 {
-    const scarecrow_world_chunk *chunk = &scarecrow_world_chunks[scarecrow_mathematics_flatten_2d_index(scarecrow_world_current_chunk_x, scarecrow_world_current_chunk_y, SCARECROW_CONSTANTS_WORLD_WIDTH)];
+    return &scarecrow_world_chunks[scarecrow_mathematics_flatten_2d_index(scarecrow_world_current_chunk_x, scarecrow_world_current_chunk_y, SCARECROW_CONSTANTS_WORLD_WIDTH)];
+}
 
+static void scarecrow_world_build_tilemap(const scarecrow_world_chunk* current_chunk)
+{
     for (uint8_t y = 0; y < SCARECROW_CONSTANTS_WORLD_CHUNK_HEIGHT; ++y)
     {
         for (uint8_t x = 0; x < SCARECROW_CONSTANTS_WORLD_CHUNK_WIDTH; ++x)
         {
-            scarecrow_tilemap_set_tile_type(x, y, chunk->tiles[scarecrow_mathematics_flatten_2d_index(x, y, SCARECROW_CONSTANTS_WORLD_CHUNK_WIDTH)]);
+            scarecrow_tilemap_set_tile_type(x, y, current_chunk->tiles[scarecrow_mathematics_flatten_2d_index(x, y, SCARECROW_CONSTANTS_WORLD_CHUNK_WIDTH)]);
         }
     }
+}
+
+static void scarecrow_world_build_collectible(const scarecrow_world_chunk* current_chunk)
+{
+    scarecrow_crystal_set_x(current_chunk->collectible.x);
+    scarecrow_crystal_set_y(current_chunk->collectible.y);
+    scarecrow_crystal_set_state(current_chunk->collectible.is_collected);
+}
+
+void scarecrow_world_load_chunk(void)
+{
+    const scarecrow_world_chunk* current_chunk = scarecrow_world_get_current_chunk();
+
+    scarecrow_world_build_tilemap(current_chunk);
+    scarecrow_world_build_collectible(current_chunk);
+}
+
+// COLLECTIBLES
+
+uint8_t scarecrow_world_get_current_collectible_x(void)
+{
+    const scarecrow_world_chunk *current_chunk = scarecrow_world_get_current_chunk();
+
+    return current_chunk->collectible.x;
+}
+
+uint8_t scarecrow_world_get_current_collectible_y(void)
+{
+    const scarecrow_world_chunk *current_chunk = scarecrow_world_get_current_chunk();
+
+    return current_chunk->collectible.y;
+}
+
+bool scarecrow_world_get_current_collectible_state(void)
+{
+    const scarecrow_world_chunk *current_chunk = scarecrow_world_get_current_chunk();
+
+    return current_chunk->collectible.is_collected;
+}
+
+void scarecrow_world_set_current_collectible_state(const bool value)
+{
+    scarecrow_world_chunk *current_chunk = &scarecrow_world_chunks[scarecrow_mathematics_flatten_2d_index(scarecrow_world_current_chunk_x, scarecrow_world_current_chunk_y, SCARECROW_CONSTANTS_WORLD_WIDTH)];
+
+    current_chunk->collectible.is_collected = value;
 }
